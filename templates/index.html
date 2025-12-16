@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Most Dangerous Writing App Clone</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        textarea {
+            width: 80%;
+            height: 80%;
+            padding: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <H1>Mina Emad Dangrous Writing App Clone</H1>
+    <br>
+    <textarea id="writingArea" placeholder="Start typing..."></textarea>
+    <script>
+        let lastActivity = Date.now();
+
+        document.getElementById('writingArea').addEventListener('input', () => {
+            lastActivity = Date.now();
+        });
+
+        setInterval(() => {
+            fetch('/check', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ last_activity: lastActivity / 1000 })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'timeout') {
+                    document.getElementById('writingArea').value = '';
+                    alert('You stopped typing! All text has been deleted.');
+                }
+            });
+        }, 1000);
+    </script>
+</body>
+</html>
